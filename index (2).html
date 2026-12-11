@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peranakan Tiles | Modular stationery cup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  /* ---- palette taken from the lily photo: change colours here ---- */
+  :root{
+    --ivory:#eceadc;      /* page */
+    --blush:#f2d3cf;      /* soft petal */
+    --petal:#e3a7a8;      /* petal pink */
+    --rose:#b5616e;       /* dusty rose accent */
+    --burgundy:#7a3e4a;   /* deep petal, headings */
+    --olive:#6f6e34;      /* stem green */
+    --ink:#3a2228;
+    --muted:#8a6f73;
+    --line:rgba(122,62,74,.16);
+    --serif:"Playfair Display",Georgia,serif;
+    --sans:"DM Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;color:var(--ink);font-family:var(--sans);padding:28px;
+    background:
+      radial-gradient(55% 45% at 88% 8%,rgba(227,167,168,.75),transparent 70%),
+      radial-gradient(50% 45% at 4% 96%,rgba(150,150,80,.45),transparent 70%),
+      var(--ivory);
+    background-attachment:fixed}
+  .layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr);gap:28px;max-width:1500px;margin:0 auto;align-items:start}
+
+  /* left: 3D stage */
+  .stage{position:relative;border-radius:28px;height:calc(100vh - 56px);min-height:520px;overflow:hidden;
+    background:
+      radial-gradient(70% 55% at 85% 92%,rgba(111,110,52,.30),transparent 70%),
+      linear-gradient(165deg,#f8e9e3,var(--blush) 60%,#e8c4c0);
+    box-shadow:0 18px 50px rgba(122,62,74,.14)}
+  /* reeded-glass grid behind the model */
+  .stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.75;
+    background:
+      linear-gradient(90deg,rgba(255,255,255,.55) 0 3px,transparent 3px) 0 0/120px 120px,
+      linear-gradient(0deg,rgba(255,255,255,.55) 0 3px,transparent 3px) 0 0/120px 120px,
+      repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 2px,transparent 2px 9px)}
+  model-viewer{position:relative;z-index:1;width:100%;height:100%;background:transparent;--poster-color:transparent}
+  .badge{position:absolute;top:22px;left:22px;z-index:2;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.5);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:14px 22px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy)}
+  .badge i{width:9px;height:9px;border-radius:50%;background:var(--rose)}
+  .player{position:absolute;right:26px;top:58%;z-index:2;display:flex;flex-direction:column;gap:14px}
+  .round{width:68px;height:68px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.6);backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(122,62,74,.18);display:grid;place-items:center;cursor:pointer}
+  .round svg{width:24px;height:24px;fill:var(--burgundy)}
+
+  /* right: frosted-glass product panel */
+  .panel{background:rgba(255,252,247,.55);backdrop-filter:blur(22px) saturate(1.25);border:1px solid rgba(255,255,255,.75);border-radius:28px;padding:44px 48px;box-shadow:0 18px 50px rgba(122,62,74,.12)}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--olive)}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,5.4vw,84px);line-height:1.02;margin:22px 0 14px;color:var(--burgundy)}
+  .sub{font-size:22px;color:#6b4a50}
+  .desc{margin-top:26px;line-height:1.8;color:var(--muted);font-size:16px;max-width:44ch}
+  .price{display:flex;align-items:baseline;gap:14px;margin:34px 0 0;padding-bottom:30px;border-bottom:1px solid var(--line)}
+  .price b{font-size:44px;font-weight:600}
+  .price s{color:#b7a3a6;font-size:20px}
+  .price em{font-style:normal;background:var(--blush);color:var(--burgundy);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;letter-spacing:.06em}
+  .label{font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:30px 0 14px;color:var(--burgundy)}
+  .label span{font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--muted);margin-left:10px;font-size:16px}
+  .swatches{display:flex;gap:18px}
+  .swatch{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;outline:2px solid transparent;outline-offset:4px}
+  .swatch.active{outline-color:var(--rose)}
+  .plastic{background:linear-gradient(135deg,#f6cfcb,#c9777f)}
+  .glass{background:linear-gradient(135deg,#fff,#d9e6e3 55%,#f4f7f2);box-shadow:inset 0 0 0 1px rgba(122,62,74,.18)}
+  .metal{background:linear-gradient(135deg,#f4efe2,#a7a58a 50%,#e6e1cf)}
+  .row{display:grid;gap:14px}
+  .two{grid-template-columns:1fr 1fr} .three{grid-template-columns:repeat(3,1fr)} .four{grid-template-columns:repeat(4,1fr)}
+  .btn{font:inherit;font-size:16px;font-weight:500;padding:20px 12px;border-radius:14px;border:1px solid rgba(122,62,74,.18);background:rgba(255,255,255,.55);color:var(--ink);cursor:pointer;transition:background .15s}
+  .btn:hover{background:rgba(255,255,255,.85)}
+  .btn.active{background:var(--blush);border-color:rgba(181,97,110,.45);color:var(--burgundy)}
+  .btn:disabled,.swatch:disabled{opacity:.35;cursor:not-allowed}
+  :focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+  /* labels on the model */
+  .hotspot{background:rgba(255,255,255,.8);backdrop-filter:blur(8px);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--burgundy);box-shadow:0 2px 8px rgba(122,62,74,.2);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+  model-viewer.labels .hotspot{opacity:1}
+
+  @supports not (backdrop-filter:blur(1px)){.panel{background:rgba(255,252,247,.9)}}
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .stage{height:70vh;min-height:420px}
+    .panel{padding:32px 26px}
+    .round{width:56px;height:56px}
+  }
+</style>
+</head>
+<body>
+<main class="layout">
+
+  <section class="stage">
+    <div class="badge"><i></i>Interactive 3D preview</div>
+
+    <!-- put your exported file next to this page and name it model.glb -->
+    <model-viewer id="viewer" src="model.glb" alt="Peranakan tiles stationery cup with pens"
+      camera-controls touch-action="pan-y" camera-orbit="25deg 70deg auto"
+      shadow-intensity="1" shadow-softness="1" exposure="1" environment-image="neutral">
+
+      <!-- label positions are placeholders: move them onto your model (see notes) -->
+      <div class="hotspot" slot="hotspot-cup"   data-position="0m 0.06m 0m"      data-normal="0m 1m 0m">Cup</div>
+      <div class="hotspot" slot="hotspot-pens"  data-position="-0.1m 0.05m 0m"   data-normal="0m 1m 0m">Pens</div>
+      <div class="hotspot" slot="hotspot-tiles" data-position="0.05m 0.03m 0.05m" data-normal="0m 1m 0m">Peranakan tiles</div>
+    </model-viewer>
+
+    <div class="player">
+      <button class="round" id="pauseBtn" aria-label="Pause animation"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <button class="round" id="playBtn" aria-label="Play animation"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="eyebrow">Peranakan Collection</div>
+    <h1>Tiles</h1>
+    <p class="sub">Modular stationery cup</p>
+    <p class="desc">Replace this with your own description: what the product is, who it is for, and what makes the Peranakan tile pattern special.</p>
+
+    <!-- delete this block if you do not need a price -->
+    <div class="price"><b>$9.99</b><s>$13.99</s><em>SALE</em></div>
+
+    <div class="label">Select material <span id="matLabel">Plastic</span></div>
+    <div class="swatches" id="materials">
+      <button class="swatch plastic active" data-label="Plastic" aria-label="Plastic"></button>
+      <button class="swatch glass"          data-label="Glass"   aria-label="Glass"></button>
+      <button class="swatch metal"          data-label="Metal"   aria-label="Metal"></button>
+    </div>
+
+    <div class="label">Explore animation</div>
+    <div class="row three" id="anims">
+      <button class="btn" data-anim="open">Open</button>
+      <button class="btn" data-anim="pens">Pens</button>
+      <button class="btn" data-anim="cup">Cup</button>
+    </div>
+
+    <div class="label">View angle</div>
+    <div class="row four" id="views">
+      <button class="btn active" data-orbit="25deg 70deg auto">Default</button>
+      <button class="btn" data-orbit="0deg 90deg auto">Front</button>
+      <button class="btn" data-orbit="0deg 0deg auto">Top</button>
+      <button class="btn" data-orbit="90deg 90deg auto">Right</button>
+    </div>
+
+    <div class="label">Product details</div>
+    <div class="row two" id="labels">
+      <button class="btn active" data-show="0">Hide labels</button>
+      <button class="btn" data-show="1">Show labels</button>
+    </div>
+  </aside>
+
+</main>
+
+<script>
+  const mv = document.getElementById('viewer');
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  function setActive(group, btn) {
+    $$('button', group).forEach(b => b.classList.toggle('active', b === btn));
+  }
+
+  // 1. Materials: swatch 1, 2, 3 = variant 1, 2, 3 in your file (V1 plastic, V2 glass, V3 metal)
+  const swatches = $$('#materials .swatch');
+  swatches.forEach((sw, i) => sw.addEventListener('click', () => {
+    const names = mv.availableVariants || [];
+    if (names[i]) mv.variantName = names[i];
+    setActive($('#materials'), sw);
+    $('#matLabel').textContent = sw.dataset.label;
+  }));
+
+  // 2. Animations: a button plays the animation whose name contains open / pens / cup
+  $$('#anims .btn').forEach(btn => btn.addEventListener('click', () => {
+    const name = (mv.availableAnimations || []).find(n => n.toLowerCase().includes(btn.dataset.anim));
+    if (!name) return;
+    mv.animationName = name;
+    mv.currentTime = 0;
+    mv.play({ repetitions: 1 });
+    setActive($('#anims'), btn);
+  }));
+
+  $('#pauseBtn').addEventListener('click', () => mv.pause());
+  $('#playBtn').addEventListener('click', () => {
+    if (mv.duration && mv.currentTime >= mv.duration - 0.05) mv.currentTime = 0;
+    mv.play({ repetitions: 1 });
+  });
+
+  // 3. View angle
+  $$('#views .btn').forEach(btn => btn.addEventListener('click', () => {
+    mv.cameraOrbit = btn.dataset.orbit;
+    setActive($('#views'), btn);
+  }));
+
+  // 4. Labels on the model
+  $$('#labels .btn').forEach(btn => btn.addEventListener('click', () => {
+    mv.classList.toggle('labels', btn.dataset.show === '1');
+    setActive($('#labels'), btn);
+  }));
+
+  // Grey out controls that your file does not contain
+  function onLoad() {
+    const v = mv.availableVariants || [], a = mv.availableAnimations || [];
+    console.log('Variants in file:', v, 'Animations in file:', a);
+    swatches.forEach((s, i) => s.disabled = !v[i]);
+    $$('#anims .btn').forEach(b => b.disabled = !a.some(n => n.toLowerCase().includes(b.dataset.anim)));
+  }
+  mv.addEventListener('load', onLoad);
+  if (mv.loaded) onLoad();
+</script>
+</body>
+</html>
